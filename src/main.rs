@@ -14,14 +14,15 @@ fn main() {
 
     let mut canvas = window.into_canvas();
 
-    canvas.set_draw_color(Color::RGB(0, 255, 255));
-    canvas.clear();
     canvas.present();
+    
     let mut event_pump = sdl_context.event_pump().unwrap();
     'running: loop {
 
         // Game loop
-    
+        canvas.set_draw_color(Color::RGB(0, 255, 255));
+        canvas.clear();
+
         for event in event_pump.poll_iter() {
             match event {
                 Event::Quit {..} |
